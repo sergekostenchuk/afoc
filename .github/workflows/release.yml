@@ -570,9 +570,8 @@ jobs:
 
           if [ "$CHANGELOG_CONTENT" = "NOT_FOUND" ] || [ -z "$CHANGELOG_CONTENT" ]; then
             echo "::warning::Version $VERSION not found in CHANGELOG.md, using minimal release notes"
-            CHANGELOG_CONTENT="Release v$VERSION
-
-See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details."
+            CHANGELOG_CONTENT=$(printf 'Release v%s\n\nSee [CHANGELOG.md](https://github.com/%s/blob/main/CHANGELOG.md) for details.' \
+              "$VERSION" "${{ github.repository }}")
           fi
 
           echo "✅ Extracted changelog content"
